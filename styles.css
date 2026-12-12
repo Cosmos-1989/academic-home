@@ -268,6 +268,35 @@ details[open] > summary .toggle::after { display: none; }
 }
 :is(.fa-schedule, .topology-schedule) .forthcoming { color: var(--muted); font-size: 13px; }
 .course-reading { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; }
+.fa-schedule .course-reading a { display: inline; margin: 0; white-space: nowrap; }
+.fa-schedule .course-reading a:focus-visible { outline-offset: 2px; }
+.fa-schedule .slide-pair a { display: block; width: fit-content; }
+@media screen and (max-width: 824px) {
+  #functional-analysis .schedule-scroll { overflow: visible; }
+  .fa-schedule, .fa-schedule tbody { display: block; min-width: 0; }
+  .fa-schedule colgroup { display: none; }
+  .fa-schedule thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .fa-schedule tbody tr {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 6px 5px;
+    padding: 14px 12px 6px;
+    border-top: 1px solid #dedbd3;
+  }
+  .fa-schedule tbody tr:first-child { border-top: 0; }
+  .fa-schedule tbody th, .fa-schedule tbody td { padding: 0; border: 0; }
+  .fa-schedule tbody th, .fa-schedule tbody td:first-of-type { font-weight: 600; }
+  .fa-schedule tbody td { grid-column: 2; }
+  .fa-schedule .slide-pair { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .fa-schedule .slide-pair a { padding: 9px 0; margin-top: 0; }
+}
 @media print {
   #functional-analysis, #topology, #teaching { break-inside: auto; }
   :is(.fa-schedule, .topology-schedule) { min-width: 0; }
